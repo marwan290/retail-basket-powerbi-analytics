@@ -1,0 +1,58 @@
+table 'dw Dim_Order_Time'
+	lineageTag: 9ebc5890-14c8-45b7-a3cc-5bf4b998b869
+
+	column time_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e957f65-e2fa-4340-8c4a-99e7068093b4
+		summarizeBy: none
+		sourceColumn: time_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_dow
+		dataType: int64
+		formatString: 0
+		lineageTag: 6dcdaee2-3ee8-4715-805d-f87f43c00843
+		summarizeBy: none
+		sourceColumn: order_dow
+
+		annotation SummarizationSetBy = Automatic
+
+	column day_name
+		dataType: string
+		lineageTag: f60dc108-2597-4085-92fe-febfc63fb03d
+		summarizeBy: none
+		sourceColumn: day_name
+		sortByColumn: order_dow
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_hour_of_day
+		dataType: int64
+		formatString: 0
+		lineageTag: 00115168-b85c-4787-ad27-14fb5787b307
+		summarizeBy: none
+		sourceColumn: order_hour_of_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column daypart
+		dataType: string
+		lineageTag: 776d1ab3-bb4d-4fac-b6c7-434ef832c2c4
+		summarizeBy: none
+		sourceColumn: daypart
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dw Dim_Order_Time' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-C8G2FJO", "Retail"),
+				    dw_Dim_Order_Time = Source{[Schema="dw",Item="Dim_Order_Time"]}[Data]
+				in
+				    dw_Dim_Order_Time
+
+	annotation PBI_ResultType = Table
+

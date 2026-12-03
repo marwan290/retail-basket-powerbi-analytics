@@ -1,0 +1,56 @@
+table 'dw Dim_Users'
+	lineageTag: ec137a67-d58a-49e3-9b1c-3c30ab91f5db
+
+	column user_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 757041d1-9d3f-416a-b889-0b3cb5d6b0a3
+		summarizeBy: none
+		sourceColumn: user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 49aa62b9-74cd-4643-8ffc-d825be5e98b3
+		summarizeBy: none
+		sourceColumn: total_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_days_between_orders
+		dataType: double
+		lineageTag: 77c8248e-4538-45f7-8f23-12822a7a6fdf
+		summarizeBy: none
+		sourceColumn: avg_days_between_orders
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Lifetime order-count band: occasional (1-4), regular (5-19), and VIP (20+).
+	column 'Loyalty Tier' =
+			SWITCH (
+			    TRUE (),
+			    'dw Dim_Users'[total_orders] >= 20, "3. VIP Loyalist (20+)",
+			    'dw Dim_Users'[total_orders] >= 5, "2. Regular (5-19)",
+			    "1. Occasional (1-4)"
+			)
+		dataType: string
+		lineageTag: 5e1b8d40-7c26-4a93-b4f8-6d2e9a0c1735
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dw Dim_Users' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-C8G2FJO", "Retail"),
+				    dw_Dim_Users = Source{[Schema="dw",Item="Dim_Users"]}[Data]
+				in
+				    dw_Dim_Users
+
+	annotation PBI_ResultType = Table
+

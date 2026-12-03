@@ -1,0 +1,25 @@
+relationship AutoDetected_32b88dc0-d28d-43a2-998b-8044a24af0d2
+	fromColumn: 'dw Fact_Order_Products'.product_id
+	toColumn: 'dw Dim_Products'.product_id
+
+relationship AutoDetected_d847aa57-5a5f-48f3-847c-d1446646738d
+	fromColumn: 'dw Fact_Orders'.time_key
+	toColumn: 'dw Dim_Order_Time'.time_key
+
+relationship AutoDetected_07e3fd52-1c56-47fd-a6e1-ad6e096d0361
+	fromColumn: 'dw Fact_Orders'.user_id
+	toColumn: 'dw Dim_Users'.user_id
+
+relationship AutoDetected_508a08e0-8e56-4214-9f04-a7c735c78b79
+	fromColumn: 'dw Fact_Order_Products'.order_id
+	toColumn: 'dw Fact_Orders'.order_id
+
+relationship ef09f0b1-cabf-46bc-9857-535785543638
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'dw Dim_Date'.order_date
+	toColumn: LocalDateTable_ba8e200b-9ea3-49b9-b661-35ca77ef0189.Date
+
+relationship cb624d01-cef8-9de0-8ae8-ac470225b12d
+	fromColumn: 'dw Fact_Orders'.order_date
+	toColumn: 'dw Dim_Date'.order_date
+

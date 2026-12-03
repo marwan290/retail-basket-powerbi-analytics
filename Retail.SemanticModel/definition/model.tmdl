@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dw Dim_Products","dw Dim_Order_Time","dw Dim_Users","dw Fact_Order_Products","dw Fact_Orders","dw Dim_Date"]
+
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+
+ref table 'dw Dim_Products'
+ref table 'dw Dim_Order_Time'
+ref table 'dw Dim_Users'
+ref table 'dw Fact_Order_Products'
+ref table 'dw Fact_Orders'
+ref table _Measures
+ref table DateTableTemplate_fefa2703-0ca1-4b8b-86d3-36f4f5737daf
+ref table 'dw Dim_Date'
+ref table LocalDateTable_ba8e200b-9ea3-49b9-b661-35ca77ef0189
+
+ref cultureInfo en-US
+

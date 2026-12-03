@@ -1,0 +1,228 @@
+table _Measures
+	lineageTag: c4e8a1b2-6d3f-4a95-8c17-2f0b9e4d6a31
+
+	/// Distinct count of orders in the current filter context.
+	measure 'Total Orders' = DISTINCTCOUNT ( 'dw Fact_Orders'[order_id] )
+		formatString: #,0
+		displayFolder: 01. Core KPIs
+		lineageTag: 3f6a8c21-7e14-4b90-a5d2-1c8b4e6f9037
+
+	/// Count of order-product rows (units) in the current filter context.
+	measure 'Total Units Sold' = COUNTROWS ( 'dw Fact_Order_Products' )
+		formatString: #,0
+		displayFolder: 01. Core KPIs
+		lineageTag: 6d2b9e84-1c47-4f58-9a30-5e7c1b8d2460
+
+	/// Units per order. Returns 0 when there are no orders.
+	measure 'Avg Basket Size' = DIVIDE ( [Total Units Sold], [Total Orders], 0 )
+		formatString: 0.00
+		displayFolder: 01. Core KPIs
+		lineageTag: 8a4c1d73-2f90-4e6b-b318-7d5a9c0e1624
+
+	/// Share of units with reordered = 1. Returns 0 when there are no units.
+	measure 'Reorder Rate %' =
+			DIVIDE (
+			    CALCULATE (
+			        COUNTROWS ( 'dw Fact_Order_Products' ),
+			        'dw Fact_Order_Products'[reordered] = 1
+			    ),
+			    [Total Units Sold],
+			    0
+			)
+		formatString: 0.0%
+		displayFolder: 01. Core KPIs
+		lineageTag: 2e9f5b60-8c31-4a74-9d16-3b7e0a4c5812
+
+	/// Distinct customers with an order in the current filter context.
+	measure 'Active Customers' = DISTINCTCOUNT ( 'dw Fact_Orders'[user_id] )
+		formatString: #,0
+		displayFolder: 01. Core KPIs
+		lineageTag: 5c1a7e92-4d68-4b03-a8f5-6e2c9b1d0473
+
+	/// Average days since the prior order.
+	measure 'Avg Days Between Orders' = AVERAGE ( 'dw Fact_Orders'[days_since_prior_order] )
+		formatString: 0.0
+		displayFolder: 01. Core KPIs
+		lineageTag: 7b3d0f48-9a15-4c62-8e74-1f6a2c5b9038
+
+	/// Average add-to-cart position.
+	measure 'Avg Cart Position' = AVERAGE ( 'dw Fact_Order_Products'[add_to_cart_order] )
+		formatString: 0.0
+		displayFolder: 01. Core KPIs
+		lineageTag: 4e8b2a16-3c79-4d50-b6f1-9a0c7e3d5842
+
+	/// Reorder rate minus the store baseline.
+	measure 'Reorder Variance' = [Reorder Rate %] - [Baseline Reorder Rate]
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02. Benchmarks & Variance
+		lineageTag: 1d5c9a37-6e82-4f14-8b60-2a7e4c1f9035
+
+	/// Average basket size minus the store baseline.
+	measure 'Basket Size Variance' = [Avg Basket Size] - [Baseline Basket Size]
+		formatString: +0.00;-0.00;0.00
+		displayFolder: 02. Benchmarks & Variance
+		lineageTag: 9f2e6b81-4a03-4c57-9d18-5b3a7e0c2641
+
+	/// Up or down arrow and reorder variance versus the store average.
+	measure 'Reorder Arrow Label' =
+			VAR Diff = [Reorder Variance]
+			RETURN
+			    IF (
+			        Diff >= 0,
+			        "▲ " & FORMAT ( Diff, "+0.0%" ) & " vs Store Avg",
+			        "▼ " & FORMAT ( Diff, "0.0%" ) & " vs Store Avg"
+			    )
+		displayFolder: 03. KPI Arrows & Conditional Colors
+		lineageTag: 6a1c4e90-8d27-4b35-a9f2-3c5e7b1d0846
+
+	/// Up or down arrow and basket-size variance versus the store average.
+	measure 'Basket Arrow Label' =
+			VAR Diff = [Basket Size Variance]
+			RETURN
+			    IF (
+			        Diff >= 0,
+			        "▲ " & FORMAT ( Diff, "+0.00" ) & " vs Store Avg",
+			        "▼ " & FORMAT ( Diff, "0.00" ) & " vs Store Avg"
+			    )
+		displayFolder: 03. KPI Arrows & Conditional Colors
+		lineageTag: 3b7d1a52-9e64-4c08-b5f3-7a2c6e0d1948
+
+	/// Emerald when reorder variance is zero or positive, crimson when negative.
+	measure 'Reorder Status Color' = IF ( [Reorder Variance] >= 0, "#16A34A", "#DC2626" )
+		displayFolder: 03. KPI Arrows & Conditional Colors
+		lineageTag: 8c4f2b17-5a90-4e63-9d31-1b6a7c3e0524
+
+	/// Emerald when basket-size variance is zero or positive, crimson when negative.
+	measure 'Basket Status Color' = IF ( [Basket Size Variance] >= 0, "#16A34A", "#DC2626" )
+		displayFolder: 03. KPI Arrows & Conditional Colors
+		lineageTag: 2f9a6c83-1d45-4b70-8e16-4c3b0a7d5921
+
+	/// Reorder rate with product and order-time filters removed.
+	measure 'Baseline Reorder Rate' =
+			CALCULATE (
+			    [Reorder Rate %],
+			    ALL ( 'dw Dim_Products' ),
+			    ALL ( 'dw Dim_Order_Time' )
+			)
+		formatString: 0.0%
+		displayFolder: 02. Benchmarks & Variance
+		lineageTag: 0f127ef3-6e7b-4606-a0a4-1d19f849d376
+
+	/// Average basket size with product and order-time filters removed.
+	measure 'Baseline Basket Size' =
+			CALCULATE (
+			    [Avg Basket Size],
+			    ALL ( 'dw Dim_Products' ),
+			    ALL ( 'dw Dim_Order_Time' )
+			)
+		formatString: 0.00
+		displayFolder: 02. Benchmarks & Variance
+		lineageTag: 214d4ecb-9a15-4533-9dfb-5dce0cc50606
+
+	/// Sum of product unit price across order lines.
+	measure 'Total Revenue' = SUMX ( 'dw Fact_Order_Products', RELATED ( 'dw Dim_Products'[unit_price] ) )
+		formatString: $#,0
+		displayFolder: 01. Core KPIs
+		lineageTag: a1c4e8d2-7b30-4f16-9a55-2d6e0b8c4731
+
+	/// Total revenue in the same period last year.
+	measure 'Revenue LY' =
+			CALCULATE (
+			    [Total Revenue],
+			    SAMEPERIODLASTYEAR ( 'dw Dim_Date'[order_date] )
+			)
+		formatString: $#,0
+		displayFolder: 01. Core KPIs
+		lineageTag: b2d5f9e3-8c41-4a27-ab66-3e7f1c9d5842
+
+	/// Year-over-year change in total revenue. Returns 0 when last year is blank or zero.
+	measure 'Revenue YoY %' =
+			DIVIDE (
+			    [Total Revenue] - [Revenue LY],
+			    [Revenue LY],
+			    0
+			)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02. Benchmarks & Variance
+		lineageTag: c3e6a0f4-9d52-4b38-bc77-4f8a2d0e6953
+
+	/// Up or down arrow and revenue change versus last year.
+	measure 'Revenue YoY Arrow' =
+			VAR Pct = [Revenue YoY %]
+			RETURN
+			    IF (
+			        Pct >= 0,
+			        "▲ " & FORMAT ( Pct, "+0.0%" ) & " YoY",
+			        "▼ " & FORMAT ( Pct, "0.0%" ) & " YoY"
+			    )
+		displayFolder: 03. KPI Arrows & Conditional Colors
+		lineageTag: d4f7b1a5-0e63-4c49-cd88-5a9b3e1f7064
+
+	/// Emerald when revenue change is zero or positive, crimson when negative.
+	measure 'Revenue YoY Color' = IF ( [Revenue YoY %] >= 0, "#16A34A", "#DC2626" )
+		displayFolder: 03. KPI Arrows & Conditional Colors
+		lineageTag: e5a8c2b6-1f74-4d50-de99-6b0c4f207175
+
+	/// Distinct orders in the same period last year.
+	measure 'Orders LY' =
+			CALCULATE (
+			    [Total Orders],
+			    SAMEPERIODLASTYEAR ( 'dw Dim_Date'[order_date] )
+			)
+		formatString: #,0
+		displayFolder: 01. Core KPIs
+		lineageTag: f6b9d3c7-2085-4e61-ef00-7c1d50318286
+
+	/// Year-over-year change in total orders. Returns 0 when last year is blank or zero.
+	measure 'Orders YoY %' =
+			DIVIDE (
+			    [Total Orders] - [Orders LY],
+			    [Orders LY],
+			    0
+			)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 02. Benchmarks & Variance
+		lineageTag: 07cae4d8-3196-4f72-f011-8d2e61429397
+
+	/// Average basket size for a customer's first order.
+	measure 'First-Order Basket Size' =
+			CALCULATE (
+			    [Avg Basket Size],
+			    'dw Fact_Orders'[order_number] = 1
+			)
+		formatString: 0.00
+		displayFolder: 01. Core KPIs
+		lineageTag: 18dbf5e9-42a7-4083-a122-9e3f7253a4a8
+
+	/// Average basket size for repeat orders.
+	measure 'Repeat-Order Basket Size' =
+			CALCULATE (
+			    [Avg Basket Size],
+			    'dw Fact_Orders'[order_number] > 1
+			)
+		formatString: 0.00
+		displayFolder: 01. Core KPIs
+		lineageTag: 29ec06fa-53b8-4194-b233-af408364b5b9
+
+	/// Revenue per order. Returns 0 when there are no orders.
+	measure 'Avg Order Value' = DIVIDE ( [Total Revenue], [Total Orders], 0 )
+		formatString: $#,0.00
+		displayFolder: 01. Core KPIs
+		lineageTag: 3afd17ab-64c9-42a5-c344-b0518475c6ca
+
+	column MeasureKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 9b7e2c14-5a68-4d03-b1f6-8c3e0a9d4725
+		summarizeBy: none
+		sourceColumn: [MeasureKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW ( "MeasureKey", 1 )
+
+	annotation PBI_ResultType = Table
+

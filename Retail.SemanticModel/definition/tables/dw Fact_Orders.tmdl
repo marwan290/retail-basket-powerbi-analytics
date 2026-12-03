@@ -1,0 +1,79 @@
+table 'dw Fact_Orders'
+	lineageTag: 9f124b5f-2da3-4b28-bdf2-7b41ba233954
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: c56a0aa9-a275-47c8-87bd-205dcbd50c02
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column user_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 02db89aa-78df-4ccb-bd46-4505b4b143fd
+		summarizeBy: none
+		sourceColumn: user_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_key
+		dataType: int64
+		formatString: 0
+		lineageTag: fc448f58-3296-4bcc-aa3b-96e26d429adf
+		summarizeBy: none
+		sourceColumn: time_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 8448f5af-b415-4a42-9a59-0ca96f90183f
+		summarizeBy: sum
+		sourceColumn: order_number
+
+		annotation SummarizationSetBy = Automatic
+
+	column days_since_prior_order
+		dataType: double
+		lineageTag: 8cad2cde-1a6b-4164-89d4-3dc42253d131
+		summarizeBy: sum
+		sourceColumn: days_since_prior_order
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column eval_set
+		dataType: string
+		lineageTag: dab5d5ee-a813-4152-b924-a727c50f7f50
+		summarizeBy: none
+		sourceColumn: eval_set
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7015c1d0-0e41-4e49-b561-aaeef1a86351
+		summarizeBy: none
+		sourceColumn: order_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'dw Fact_Orders' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-C8G2FJO", "Retail"),
+				    dw_Fact_Orders = Source{[Schema="dw",Item="Fact_Orders"]}[Data]
+				in
+				    dw_Fact_Orders
+
+	annotation PBI_ResultType = Table
+

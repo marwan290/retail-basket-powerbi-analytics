@@ -1,0 +1,58 @@
+table 'dw Fact_Order_Products'
+	lineageTag: fef22b89-564c-4d5a-9244-188a10c907bb
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 895bb97e-5ba3-4176-92d4-6b26dd2ef520
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 27fbebc3-d3c2-4cb1-86fd-6ee38985da97
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column add_to_cart_order
+		dataType: int64
+		formatString: 0
+		lineageTag: c1fcb638-a763-42ef-b126-eda01c10ef14
+		summarizeBy: sum
+		sourceColumn: add_to_cart_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column reordered
+		dataType: int64
+		formatString: 0
+		lineageTag: 1cbe66de-576b-4e49-92c9-8eb60c504bbe
+		summarizeBy: sum
+		sourceColumn: reordered
+
+		annotation SummarizationSetBy = Automatic
+
+	column eval_set
+		dataType: string
+		lineageTag: ddfa0b04-9466-4bc7-8a4d-d69ff12b039d
+		summarizeBy: none
+		sourceColumn: eval_set
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dw Fact_Order_Products' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-C8G2FJO", "Retail"),
+				    dw_Fact_Order_Products = Source{[Schema="dw",Item="Fact_Order_Products"]}[Data]
+				in
+				    dw_Fact_Order_Products
+
+	annotation PBI_ResultType = Table
+

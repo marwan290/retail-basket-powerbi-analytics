@@ -1,0 +1,112 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1209.4228280060354,
+            "y": 175.70624458216884
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "c4e8a1b2-6d3f-4a95-8c17-2f0b9e4d6a31",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 975.42282800603539,
+            "y": 11.124542959419841
+          },
+          "nodeIndex": "dw Dim_Order_Time",
+          "nodeLineageTag": "9ebc5890-14c8-45b7-a3cc-5bf4b998b869",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 690.81227551177949,
+            "y": -50
+          },
+          "nodeIndex": "dw Dim_Products",
+          "nodeLineageTag": "68d90840-76a2-4f29-984a-f19d34dc667a",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 289.84336316727479,
+            "y": 425.41248916433767
+          },
+          "nodeIndex": "dw Dim_Users",
+          "nodeLineageTag": "ec137a67-d58a-49e3-9b1c-3c30ab91f5db",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 170.31543425786163
+          },
+          "nodeIndex": "dw Fact_Order_Products",
+          "nodeLineageTag": "fef22b89-564c-4d5a-9244-188a10c907bb",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 404.58091184490081,
+            "y": 147.81597906899151
+          },
+          "nodeIndex": "dw Fact_Orders",
+          "nodeLineageTag": "9f124b5f-2da3-4b28-bdf2-7b41ba233954",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 744.17970566758913,
+            "y": 459.52958166986582
+          },
+          "nodeIndex": "dw Dim_Date",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 70.95554390096892,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,16 @@
+# Power BI local cache and security bindings.
+# These files are machine-specific and must not be published.
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Binary Power BI files. This repo tracks the PBIR/TMDL project instead.
+*.pbix
+
+# Raw source extracts. The Instacart CSVs are multi-gigabyte and stay outside git.
+*.csv
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Tracked on purpose: *.pbip, *.tmdl, *.json, *.sql, and assets/*.png

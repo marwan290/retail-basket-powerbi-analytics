@@ -1,0 +1,75 @@
+table 'dw Dim_Products'
+	lineageTag: 68d90840-76a2-4f29-984a-f19d34dc667a
+
+	column product_id
+		dataType: int64
+		formatString: 0
+		lineageTag: f0267210-cb58-44f4-9b74-ee70fff6dd78
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name
+		dataType: string
+		lineageTag: aee22223-899b-45e8-8db3-5200e096e26c
+		summarizeBy: none
+		sourceColumn: product_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column aisle_id
+		dataType: int64
+		formatString: 0
+		lineageTag: bd3223b9-7d4a-4da6-92a9-3c07045c159e
+		summarizeBy: none
+		sourceColumn: aisle_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column aisle
+		dataType: string
+		lineageTag: c9f9b064-5443-41cb-951c-953bdd05f213
+		summarizeBy: none
+		sourceColumn: aisle
+
+		annotation SummarizationSetBy = Automatic
+
+	column department_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 649081da-9cb3-462f-88a8-8d4e3d0555a7
+		summarizeBy: none
+		sourceColumn: department_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column department
+		dataType: string
+		lineageTag: c4d22896-eae7-4479-9202-191e70ae3527
+		summarizeBy: none
+		sourceColumn: department
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: fa45167d-2ace-4a21-b681-622e02cde378
+		summarizeBy: none
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'dw Dim_Products' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-C8G2FJO", "Retail"),
+				    dw_Dim_Products = Source{[Schema="dw",Item="Dim_Products"]}[Data]
+				in
+				    dw_Dim_Products
+
+	annotation PBI_ResultType = Table
+

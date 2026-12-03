@@ -1,0 +1,65 @@
+table 'dw Dim_Date'
+	lineageTag: 7342a60e-f489-4ce7-b700-e4da3be99927
+
+	column order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 496cb978-6dce-4cc0-ba04-7d41907cc9fb
+		summarizeBy: none
+		sourceColumn: order_date
+
+		variation Variation
+			isDefault
+			relationship: ef09f0b1-cabf-46bc-9857-535785543638
+			defaultHierarchy: LocalDateTable_ba8e200b-9ea3-49b9-b661-35ca77ef0189.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column calendar_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 2da567fb-41cc-48bb-88f1-bf660a188ef7
+		summarizeBy: sum
+		sourceColumn: calendar_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_num
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a7da124-1a96-4313-a073-a6dc6d6507f0
+		summarizeBy: sum
+		sourceColumn: month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_name
+		dataType: string
+		lineageTag: d9756bdc-2d4c-4aa3-8160-6c1be9a36a04
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_num
+
+		annotation SummarizationSetBy = Automatic
+
+	column quarter_name
+		dataType: string
+		lineageTag: dde07cf1-27d4-417e-bac2-3f906786481c
+		summarizeBy: none
+		sourceColumn: quarter_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'dw Dim_Date' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-C8G2FJO", "Retail"),
+				    dw_Dim_Date = Source{[Schema="dw",Item="Dim_Date"]}[Data]
+				in
+				    dw_Dim_Date
+
+	changedProperty = Name
+
